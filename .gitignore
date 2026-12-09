@@ -1,6 +1,0 @@
-﻿db.sqlite3
-__pycache__/
-*.pyc
-routing/data/us_cities.csv
-routing/data/geocode_cache.json
-
