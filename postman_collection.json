@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "Fuel Route Optimizer API",
+    "_postman_id": "b7d8f0b2-7d8e-4d3a-9e9f-9d8a1a2b3c4d",
+    "description": "Django API that returns route geometry, cost-effective fuel stops, and total fuel cost.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Route - Short (NYC to Philadelphia, no stop)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/route/?start=New York,NY&finish=Philadelphia,PA",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "New York,NY"
+            },
+            {
+              "key": "finish",
+              "value": "Philadelphia,PA"
+            }
+          ]
+        },
+        "description": "Short route under 500 miles. Should return no fuel stops."
+      }
+    },
+    {
+      "name": "Route - Mid (Dallas to Chicago)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/route/?start=Dallas,TX&finish=Chicago,IL",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Dallas,TX"
+            },
+            {
+              "key": "finish",
+              "value": "Chicago,IL"
+            }
+          ]
+        },
+        "description": "Mid route (~966 miles). Should return fuel stops and total fuel cost."
+      }
+    },
+    {
+      "name": "Route - Coast to Coast (LA to NYC)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/route/?start=Los Angeles,CA&finish=New York,NY",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Los Angeles,CA"
+            },
+            {
+              "key": "finish",
+              "value": "New York,NY"
+            }
+          ]
+        },
+        "description": "Long route with multiple fuel stops."
+      }
+    },
+    {
+      "name": "Route - Coordinates only (1 routing call, no geocoding)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/route/?start_lat=34.0522&start_lng=-118.2437&finish_lat=40.7128&finish_lng=-74.0060",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start_lat",
+              "value": "34.0522"
+            },
+            {
+              "key": "start_lng",
+              "value": "-118.2437"
+            },
+            {
+              "key": "finish_lat",
+              "value": "40.7128"
+            },
+            {
+              "key": "finish_lng",
+              "value": "-74.0060"
+            }
+          ]
+        },
+        "description": "Uses coordinates directly; skips geocoding (only 1 OSRM call)."
+      }
+    }
+  ]
+}
